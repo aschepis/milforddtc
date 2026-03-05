@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milford Democratic Town Committee | Milford, MA</title>
+    <meta name="description" content="The Milford Democratic Town Committee works to support Democratic values, candidates, and civic engagement in Milford, Massachusetts.">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --blue-dark: #002868;
+            --blue-mid: #0050a0;
+            --blue-light: #3b7dd8;
+            --blue-pale: #e8f0fe;
+            --red-accent: #bf0a30;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f0f1f3;
+            --gray-600: #555;
+            --gray-800: #222;
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --max-width: 1100px;
+            --section-pad: 80px 24px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--blue-mid); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .container { max-width: var(--max-width); margin: 0 auto; }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: var(--blue-dark);
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 64px;
+        }
+
+        .nav-brand {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links { display: flex; gap: 8px; list-style: none; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            background: rgba(255,255,255,0.12);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            background: none; border: none; cursor: pointer;
+            color: var(--white); font-size: 1.5rem; padding: 8px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(0,40,104,0.82) 0%, rgba(0,80,160,0.78) 60%, rgba(59,125,216,0.72) 100%),
+                url('images/town-hall.jpg') center/cover no-repeat;
+            color: var(--white);
+            padding: 160px 24px 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 36px;
+            font-weight: 300;
+        }
+
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); text-decoration: none; }
+
+        .btn-white { background: var(--white); color: var(--blue-dark); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6); }
+        .btn-outline:hover { border-color: var(--white); }
+        .btn-red { background: var(--red-accent); color: var(--white); }
+        .btn-blue { background: var(--blue-mid); color: var(--white); }
+
+        /* ===== SECTIONS ===== */
+        section { padding: var(--section-pad); }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--blue-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-600);
+            max-width: 650px;
+            margin: 0 auto 48px;
+            font-size: 1.05rem;
+        }
+
+        /* ===== VALUES / ABOUT ===== */
+        .values { background: var(--gray-50); }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--blue-mid);
+        }
+
+        .value-card h3 {
+            font-size: 1.15rem;
+            color: var(--blue-dark);
+            margin-bottom: 10px;
+        }
+
+        .value-card p { color: var(--gray-600); font-size: 0.95rem; }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        /* ===== WHY DEMOCRATIC ===== */
+        .why-democratic { background: var(--white); }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .comparison-col {
+            padding: 36px 32px;
+        }
+
+        .comparison-col.dem {
+            background: var(--blue-dark);
+            color: var(--white);
+        }
+
+        .comparison-col.rep {
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        .comparison-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .comparison-col.rep h3 { border-bottom-color: #ccc; }
+
+        .comparison-col ul { list-style: none; }
+
+        .comparison-col li {
+            padding: 10px 0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .comparison-col.rep li { border-bottom-color: #ddd; }
+
+        .comparison-col li::before { margin-right: 8px; }
+        .comparison-col.dem li::before { content: "\2713"; color: #6ec96e; font-weight: bold; }
+        .comparison-col.rep li::before { content: "\2717"; color: var(--red-accent); font-weight: bold; }
+
+        /* ===== GET INVOLVED ===== */
+        .get-involved { background: var(--gray-50); }
+
+        .involve-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            text-align: center;
+        }
+
+        .involve-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .involve-item .qr-img {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+            object-fit: contain;
+        }
+
+        .involve-item h3 {
+            color: var(--blue-dark);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .involve-item p { color: var(--gray-600); font-size: 0.9rem; margin-bottom: 14px; }
+
+        /* ===== DONATE ===== */
+        .donate {
+            background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .donate .section-title { color: var(--white); }
+        .donate .section-subtitle { color: rgba(255,255,255,0.8); }
+
+        .donate-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .donate-content .qr-img {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 24px;
+            background: var(--white);
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--white); text-align: center; }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+
+        .contact-icon {
+            width: 48px; height: 48px;
+            background: var(--blue-pale);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* ===== ALLIES ===== */
+        .allies {
+            background: var(--gray-50);
+            text-align: center;
+        }
+
+        .allies-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .allies-logos img { height: 60px; width: auto; opacity: 0.85; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--gray-800);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: rgba(255,255,255,0.8); }
+        footer p + p { margin-top: 6px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px; left: 0; right: 0;
+                background: var(--blue-dark);
+                flex-direction: column;
+                padding: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+
+            .comparison-grid { grid-template-columns: 1fr; }
+            .hero { padding: 140px 20px 70px; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+    <div class="container">
+        <span class="nav-brand">Milford Democratic Town Committee</span>
+        <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="#about">What We Stand For</a></li>
+            <li><a href="#involved">Get Involved</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>Milford Democratic<br>Town Committee</h1>
+        <p class="tagline">Building a stronger, fairer Milford for every family. Get involved in your local democracy.</p>
+        <div class="hero-buttons">
+            <a href="#involved" class="btn btn-white">Get Involved</a>
+            <a href="https://secure.actblue.com/donate/milfordmadtc" class="btn btn-outline" target="_blank" rel="noopener">Donate Today</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT / VALUES ===== -->
+<section class="values" id="about">
+    <div class="container">
+        <h2 class="section-title">What We Stand For</h2>
+        <p class="section-subtitle">Democrats promote policies that lift up working families, protect our environment, and ensure equal opportunity for all.</p>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="value-icon">&#128176;</span>
+                <h3>Economic Opportunity</h3>
+                <p>We support policies that benefit low-income and middle-income families. Reducing inequality fosters growth&mdash;because when working families have more, they spend it on food, medicine, and shelter right here in our community.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">&#127973;</span>
+                <h3>Healthcare for All</h3>
+                <p>From Social Security to Medicare to the Affordable Care Act, Democrats have always fought to ensure every American can see a doctor without going bankrupt. Healthcare is a right, not a privilege.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">&#127759;</span>
+                <h3>Clean Environment</h3>
+                <p>Your children and grandchildren deserve clean water to drink and clean air to breathe. We believe in climate science and support strong environmental protections for future generations.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">&#127891;</span>
+                <h3>Quality Education</h3>
+                <p>Every American deserves access to a quality education, regardless of their zip code or family income. Education is the foundation of opportunity and the American dream.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">&#9878;&#65039;</span>
+                <h3>Workers' Rights</h3>
+                <p>Democrats support labor rights, safe workplaces, and fair wages. We believe unions strengthen the middle class and that every worker deserves dignity on the job.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">&#9989;</span>
+                <h3>Equal Rights for All</h3>
+                <p>We believe in a fair tax system where the wealthy pay their share, consumer protections, and equal rights for every person regardless of race, gender, or who they love.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY VOTE FOR DEMOCRATS ===== -->
+<section class="why-democratic" id="why">
+    <div class="container">
+        <h2 class="section-title">Why Vote for Democrats?</h2>
+        <p class="section-subtitle">The record speaks for itself. Here's where the two parties stand.</p>
+
+        <div class="comparison-grid">
+            <div class="comparison-col dem">
+                <h3>Democrats Believe</h3>
+                <ul>
+                    <li>Build the economy by supporting ordinary citizens and working families</li>
+                    <li>Every American has the right to a quality education</li>
+                    <li>Healthcare should be accessible to all</li>
+                    <li>All citizens have the right to vote&mdash;and we fight to protect that right</li>
+                    <li>Our children deserve clean drinking water and clean air</li>
+                    <li>Military-grade weapons have no place in civilian hands</li>
+                    <li>Workers deserve rights, unions, and safe workplaces</li>
+                    <li>Science guides sound policy</li>
+                    <li>Everyone deserves equal rights, period</li>
+                </ul>
+            </div>
+            <div class="comparison-col rep">
+                <h3>Republicans Have Shown</h3>
+                <ul>
+                    <li>Tax breaks for billionaires don't trickle down to working families</li>
+                    <li>Education should only be for those who can afford it</li>
+                    <li>Healthcare is treated as a privilege, not a right</li>
+                    <li>Voter suppression tactics restrict access to the ballot</li>
+                    <li>Clean water and clean air initiatives face constant opposition</li>
+                    <li>Military-style weapons belong in civilian hands</li>
+                    <li>Workers' rights, unions, and workplace safety are seen as cost-prohibitive</li>
+                    <li>Science and scientific consensus are dismissed</li>
+                    <li>Equal rights for women, LGBTQ+ people, and people of color are not prioritized</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GET INVOLVED ===== -->
+<section class="get-involved" id="involved">
+    <div class="container">
+        <h2 class="section-title">Get Involved</h2>
+        <p class="section-subtitle">Democracy only works if you participate. Here's how you can make a difference right now.</p>
+
+        <div class="involve-grid">
+            <div class="involve-item">
+                <img src="images/qr-voter-reg.png" alt="QR code to register to vote" class="qr-img">
+                <h3>Register to Vote</h3>
+                <p>Not registered? It only takes a few minutes. Scan the QR code or click below.</p>
+                <a href="https://www.sec.state.ma.us/ovr/" class="btn btn-blue" target="_blank" rel="noopener">Register Now</a>
+            </div>
+            <div class="involve-item">
+                <img src="images/qr-bluesky.png" alt="QR code for Bluesky social media" class="qr-img">
+                <h3>Follow Us on Bluesky</h3>
+                <p>Stay up to date on local Democratic news, events, and actions.</p>
+                <a href="https://bsky.app/profile/MilfordMaDTC.bsky.social" class="btn btn-blue" target="_blank" rel="noopener">@MilfordMaDTC</a>
+            </div>
+            <div class="involve-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" class="qr-img" style="width:80px;height:80px;margin-bottom:76px;">
+                <h3>Join Us on Facebook</h3>
+                <p>Connect with fellow Milford Democrats, share events, and stay informed.</p>
+                <a href="https://www.facebook.com/milfordMaDTC" class="btn btn-blue" target="_blank" rel="noopener">Facebook Page</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DONATE ===== -->
+<section class="donate" id="donate">
+    <div class="container">
+        <h2 class="section-title">Support Local Democratic Activism</h2>
+        <p class="section-subtitle">Your donation helps fund outreach, events, and grassroots organizing right here in Milford.</p>
+
+        <div class="donate-content">
+            <img src="images/qr-actblue.png" alt="QR code to donate via ActBlue" class="qr-img">
+            <p style="margin-bottom: 24px; opacity: 0.85;">Scan to donate, or click the button below.</p>
+            <a href="https://secure.actblue.com/donate/milfordmadtc" class="btn btn-white" target="_blank" rel="noopener">Donate via ActBlue</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ALLIES ===== -->
+<section class="allies">
+    <div class="container">
+        <h2 class="section-title">Our Allies</h2>
+        <div class="allies-logos">
+            <a href="https://indivisiblemass.org/" target="_blank" rel="noopener">
+                <img src="images/indivisible-mass.png" alt="Indivisible Mass Coalition">
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Have questions or want to get involved? Reach out to us.</p>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">&#9993;</div>
+                <a href="mailto:milfordmadtc@outlook.com">milfordmadtc@outlook.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">&#127380;</div>
+                <a href="https://www.facebook.com/milfordMaDTC" target="_blank" rel="noopener">facebook.com/milfordMaDTC</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">&#9729;&#65039;</div>
+                <a href="https://bsky.app/profile/MilfordMaDTC.bsky.social" target="_blank" rel="noopener">@MilfordMaDTC.bsky.social</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p><strong>Milford Democratic Town Committee</strong> &mdash; Milford, Massachusetts</p>
+    <p>&ldquo;Democracy Only Works if You Vote!&rdquo;</p>
+    <p style="margin-top: 12px;">&copy; 2026 Milford Democratic Town Committee. All rights reserved.</p>
+</footer>
+
+<!-- Close mobile menu on link click -->
+<script>
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('active');
+    });
+});
+</script>
+
+</body>
+</html>
